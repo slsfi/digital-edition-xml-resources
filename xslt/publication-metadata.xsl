@@ -14,7 +14,7 @@
 	<!-- ******************************************************************
 	*
 	*    XSLT stylesheet: publication-metadata.xsl
-	*    Version: 1.0.0
+	*    Version: 1.0.1
 	*    Author:  Sebastian Köhler, Svenska litteratursällskapet i Finland,
 	*             https://www.sls.fi/
 	*    Created: 2026-05-27
@@ -22,6 +22,9 @@
 	*             https://creativecommons.org/licenses/by/4.0/
 	*
 	*    Changes:
+	*        v1.0.1 (2026-11-03)
+	*             - Fix licence extraction when licence encoded with <ab>
+	*               without @subtype.
 	*        v1.0.0 (2026-05-27)
 	*
 	*    Description:
@@ -720,7 +723,8 @@
 			                   $availability-elem/tei:licence[1])[1]"/>
 
 		<xsl:variable name="licence" as="xs:string?"
-		              select="if ($licence-elem instance of element(tei:licence))
+		              select="if ($licence-elem instance of element(tei:licence) or
+		                          ($licence-elem instance of element(tei:ab) and not($licence-elem[@subtype])))
 		                          then if (not($licence-elem//tei:ref))
 		                                   then slsFn:tei-node-to-html($licence-elem, ())
 		                               else slsFn:tei-inline-html($licence-elem)
