@@ -13,7 +13,7 @@
 	*
 	*    XSLT stylesheet: shared-named-templates.xsl
 	*
-	*    Version: 1.6.0
+	*    Version: 1.6.1
 	*    Author:  Sebastian Köhler, Svenska litteratursällskapet i Finland,
 	*             https://www.sls.fi/
 	*    Created: 2025-03-07
@@ -22,6 +22,9 @@
 	*             https://creativecommons.org/licenses/by-nc/4.0/
 	*
 	*    Changes:
+	*        v1.6.1 (2026-12-19)
+	*             - Fix placement of space character after footnote marker
+	*               in footnote lists.
 	*        v1.6.0 (2026-06-26)
 	*             - Always set first alignment-controlling @rend value as
 	*               class name on figure and table captions, if present.
@@ -127,9 +130,10 @@
 				<a href="#{@xml:id}" class="xreference footnoteReference"
 				   rel="nofollow" role="doc-backlink">
 					<span>
-						<xsl:text>{ if (@n) then @n else '*)' } </xsl:text>
+						<xsl:text>{ if (@n) then @n else '*)' }</xsl:text>
 					</span>
 				</a>
+				<xsl:text> </xsl:text>
 				<span class="footnoteText">
 					<xsl:apply-templates/>
 				</span>
